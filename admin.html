@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin — Ma Boutique</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10183a">
+  <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Application installable sur l'écran d'accueil -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Admin">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <!-- Écran de démarrage -->
+  <div id="boot" class="boot" role="status" aria-label="Chargement">
+    <div class="loader"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- Connexion -->
+  <section id="login" class="login" hidden>
+    <div class="login-glow" aria-hidden="true"></div>
+    <div class="login-card">
+      <div class="login-logo" id="login-logo"></div>
+      <h1>Espace privé</h1>
+      <p class="login-sub">Connecte-toi pour gérer tes articles, tes box et tes ventes.</p>
+      <form id="login-form" novalidate>
+        <label class="field"><span>Email</span>
+          <input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label class="field"><span>Mot de passe</span>
+          <div class="pw">
+            <input type="password" name="password" autocomplete="current-password" required>
+            <button type="button" class="icon-btn" id="pw-toggle" aria-label="Afficher le mot de passe"></button>
+          </div>
+        </label>
+        <p class="field-error" id="login-error" role="alert"></p>
+        <button type="submit" class="btn btn-block">Se connecter</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div id="app" hidden>
+    <header class="app-head">
+      <div>
+        <p class="app-kicker">Mon espace</p>
+        <h1 id="app-title">Ma Boutique</h1>
+      </div>
+      <button type="button" class="icon-btn" id="btn-refresh" aria-label="Actualiser"></button>
+    </header>
+
+    <main id="views">
+      <section class="view" id="view-products" aria-live="polite"></section>
+      <section class="view" id="view-boxes" aria-live="polite" hidden></section>
+      <section class="view" id="view-stats" aria-live="polite" hidden></section>
+      <section class="view" id="view-settings" hidden></section>
+    </main>
+
+    <nav class="tabbar" aria-label="Sections">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <button type="button" class="tab" data-tab="products"><span data-ico="gem"></span><span>Articles</span></button>
+      <button type="button" class="tab" data-tab="boxes"><span data-ico="box"></span><span>Box</span></button>
+      <button type="button" class="tab" data-tab="stats"><span data-ico="stats"></span><span>Ventes</span></button>
+      <button type="button" class="tab" data-tab="settings"><span data-ico="settings"></span><span>Réglages</span></button>
+    </nav>
+  </div>
+
+  <noscript><p class="fatal">Active JavaScript pour utiliser l'espace privé.</p></noscript>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
